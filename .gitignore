@@ -1,0 +1,23 @@
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache & build files
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# Generated chart output
+top_repos.png
+
+# Editor / OS files
+.DS_Store
+.vscode/
+.idea/
+
+.env
+*.pyc
+top_repos.png
