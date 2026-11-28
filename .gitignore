@@ -10,14 +10,11 @@ __pycache__/
 dist/
 build/
 
-# Generated chart output
+# Secrets & generated chart output
+.env
 top_repos.png
 
 # Editor / OS files
 .DS_Store
 .vscode/
 .idea/
-
-.env
-*.pyc
-top_repos.png
