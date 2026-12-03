@@ -42,25 +42,34 @@ def fetch_repos(username: str) -> list[dict]:
     return compact_repos[:10]
 
 
-def ask_agent(question: str) -> str:
+def main():
     api_key = os.getenv("GEMINI_API_KEY")
     if not api_key:
-        return "GEMINI_API_KEY not found in .env."
+        print("GEMINI_API_KEY not found in .env.")
+        return
 
     client = genai.Client(api_key=api_key)
-    response = client.models.generate_content(
+    chat = client.chats.create(
         model="gemini-3.5-flash-lite",
-        contents=question,
         config=types.GenerateContentConfig(
+            system_instruction="You are a helpful GitHub repository analyst. Use tools when live GitHub data is needed.",
             tools=[fetch_repos],
         ),
     )
-    return response.text or "No response returned."
 
+    print("GitHub Agent ready! Ask anything (type 'exit' to quit).\n")
 
-def main():
-    question = input("Ask about a GitHub user: ")
-    print(ask_agent(question))
+    while True:
+        question = input("You: ").strip()
+        if not question:
+            continue
+        if question.lower() in {"exit", "quit", "bye"}:
+            print("Goodbye!")
+            break
+
+        response = chat.send_message(question)
+        print("\nAgent:", response.text or "No response returned.")
+        print()
 
 
 if __name__ == "__main__":
